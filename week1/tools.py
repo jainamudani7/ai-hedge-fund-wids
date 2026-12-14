@@ -1,5 +1,9 @@
 """Week 1 tools: functions our agent can call instead of guessing."""
+from distro import info
+from distro import info
 import yfinance as yf
+from yfinance import ticker
+from yfinance import ticker
 from langchain_core.tools import tool
 
 
@@ -21,9 +25,7 @@ def get_price(ticker: str) -> dict:
 
 @tool
 def get_ratios(ticker: str) -> dict:
-    """Get key financial ratios for an NSE stock: P/E, profit margin and debt-to-equity."""
     info = yf.Ticker(ticker).info
-
     margin = info.get("profitMargins")
 
     return {
